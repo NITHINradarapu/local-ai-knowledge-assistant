@@ -1,0 +1,8 @@
+Retrieval-Augmented Generation (RAG) is a technique
+that improves AI responses by retrieving relevant
+information from external documents.
+
+RAG consists of three important stages:
+1. Document ingestion
+2. Information retrieval
+3. Answer generation
