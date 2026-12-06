@@ -4,6 +4,8 @@ require("dotenv").config();
 const multer = require("multer");
 const pdfParse = require("pdf-parse");
 
+const { splitIntoChunks } = require("./chunker");
+
 const app = express();
 const PORT = 5000;
 
@@ -134,11 +136,14 @@ app.post("/api/documents/upload", upload.single("document"), async(req, res) => 
             });
         }
 
+        const chunks = splitIntoChunks(extractedText, 500, 100);
+
         return res.status(200).json({
             success: true,
             fileName,
             fileType: extension,
             characterCount: extractedText.length,
+            totalChunks: chunks.length,
             extractedText
         });
     } catch (error) {
